@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Music Player</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background: #f4f4f4;
+    }
+    h1 {
+      text-align: center;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+    li {
+      margin: 10px 0;
+      background: #fff;
+      padding: 10px;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    button {
+      padding: 6px 12px;
+      border: none;
+      border-radius: 4px;
+      background: #007bff;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    audio {
+      width: 100%;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎵 My Music Player</h1>
+
+    <!-- <button id="play-button">▶ Play First Song</button> -->
+
+  <!-- Song list container -->
+  <ul id="song-list"></ul>
+
+    <!-- Audio player -->
+  <audio id="audio-player" controls></audio>
+
+  <script>
+    const songList = document.getElementById("song-list");
+    const audioPlayer = document.getElementById("audio-player");
+    //const playButton = document.getElementById("play-button");
+
+    // Hardcode songs OR fetch dynamically later
+    const songs = [
+      "Master Coming (PenduJatt.Com.Se).mp3",
+      "Shape Of You (PenduJatt.Com.Se).mp3",
+      "Oxlade-Ku-Lo-Sa-New-Song-(TrendyBeatz.com).mp3",
+      "AnotherSong.mp3"
+    ];
+
+    // Render songs
+    songs.forEach(song => {
+      const li = document.createElement("li");
+      li.innerHTML = `
+        <span>${song}</span>
+        <button onclick="playSong('${song}')">Play</button>
+      `;
+      songList.appendChild(li);
+    });
+
+    // Play selected song
+    function playSong(song) {
+      audioPlayer.src = `/songs/${encodeURIComponent(song)}`;
+      audioPlayer.play().catch(err => {
+        console.warn("Playback blocked until user interacts:", err);
+      });
+      audioPlayer.play();
+}
+// // Play first song only after click
+//       playButton.addEventListener("click", () => {
+//       playSong(songs[0]);
+//       })
+  </script>
+  <hr>
+  <h1>This file is an audio file</h1>
+    <a href="/songs/Master Coming (PenduJatt.Com.Se).mp3">MAster Coming</a>
+    <a href="/songs/Shape Of You (PenduJatt.Com.Se).mp3">shape of You</a> 
+    <a href="/songs/Oxlade-Ku-Lo-Sa-New-Song-(TrendyBeatz.com).mp3">Ryuken</a> 
+</body>
+</html>
